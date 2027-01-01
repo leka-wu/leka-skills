@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌上文件架 · 3D 操作練習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1524;color:#edfaff;font:17px/1.55 system-ui,sans-serif}main{width:min(1120px,94vw);margin:4vh auto}header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}h1,h2,p{margin:.35em 0}h1{font-size:clamp(26px,4vw,52px)}h2{font-size:clamp(24px,2.6vw,36px);line-height:1.3}small,summary{color:#afc5da}article{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;align-items:center;background:#12283d;border-radius:28px;padding:20px;margin:20px 0}section{min-width:0}canvas{width:100%;height:clamp(330px,50vh,560px);background:radial-gradient(ellipse,#2a5363,#0a182b);border-radius:20px;cursor:grab;touch-action:none;display:block}canvas:active{cursor:grabbing}button{background:#2d4b66;border:none;border-radius:14px;color:white;padding:10px 15px;min-height:44px;cursor:pointer;font:inherit}button[aria-pressed=true],#next{background:#8ef3ce;color:#081927;font-weight:700}button:disabled{opacity:.4;cursor:default}button:focus-visible,canvas:focus-visible{outline:3px solid #fee293}nav{margin-top:12px}aside{padding:8px}#source{color:#8ef3ce;font-size:15px}#ok{color:#ffdd88;margin-top:1.2em}footer{margin-top:30px}details{padding:8px 12px}summary{cursor:pointer}li{margin:.6rem 0} @media(max-width:770px){article{grid-template-columns:1fr;gap:8px;padding:12px}aside{display:flex;flex-direction:column}canvas{height:36vh;min-height:225px}main{margin:12px auto}button{font-size:15px;padding:8px 12px}footer{margin:12px 0 0}nav{gap:6px}}
+</style>
+<main>
+<header><h1>桌上文件架</h1><small>虛構組裝手冊 · 示意模型</small></header>
+<article><section><canvas id="model" tabindex="0" aria-label="文件架 3D 模型，拖曳或用方向鍵旋轉">請閱讀下方組裝手冊</canvas>
+<nav aria-label="檢視模型"><button id="rotate">旋轉</button><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">還原視角</button><button aria-pressed="false" id="explode">拆解</button></nav></section>
+<aside><div aria-live="polite"><p id="source"></p><h2 id="action"></h2><p id="info"></p><p id="ok"></p></div>
+<footer><button id="prev">上一步</button><span id="count"></span><button id="next">下一步</button></footer></aside></article>
+<details open><summary>展開或收起範例手冊</summary><ol>
+<li>第 1 頁　將藍色底板平放，較長的邊朝向自己</li>
+<li>第 2 頁　把兩片綠色側板分別放在底板左右兩端，前緣對齊</li>
+<li>第 3 頁　將黃色層板架在側板上方，檢查左右兩端有無突出</li>
+<li>第 4 頁　把示範資料夾放在下層，確認開口朝前</li></ol></details>
+</main>
+<script>
+const $=s=>document.getElementById(s),cv=$('model'),g=cv.getContext('2d');
+const steps=[
+ ['辨認底板','長邊朝前，短邊朝左右','先定位藍色底板','第 1 頁'],
+ ['對齊兩片側板','兩片側板分別靠齊底板左右兩端','旋轉視角看前緣是否平齊','第 2 頁'],
+ ['放上層板','將黃色層板水平放在側板上','確認左右兩端都沒有突出','第 3 頁'],
+ ['放入資料夾','把紅色資料夾平放在下層','下層開口應該朝向自己','第 4 頁']
+];
+// x 向右、y 向上、z 朝向觀察者
+const parts=[
+ {p:[0,-65,0],size:[244,12,152],color:[68,143,238],offset:[0,-32,0],step:0},
+ ...[-1,1].map(k=>({p:[k*116,0,0],size:[12,118,152],color:[56,210,170],offset:[k*37,0,0],step:1})),
+ {p:[0,65,0],size:[244,12,152],color:[255,194,79],offset:[0,52,0],step:2},
+ {p:[-4,-49,5],size:[178,20,120],color:[244,105,105],offset:[0,0,96],step:3}
+];
+let step=0,yaw=-.52,pitch=.38,zoom=1,spread=0,goal=0,run=0;
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function turn([x,y,z]){
+ const X=x*Math.cos(yaw)+z*Math.sin(yaw), Z=z*Math.cos(yaw)-x*Math.sin(yaw);
+ return [X,y*Math.cos(pitch)-Z*Math.sin(pitch),Z*Math.cos(pitch)+y*Math.sin(pitch)];
+}
+function paint(){
+ const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const s=Math.min(w/445,h/400)*zoom;
+ const xy=([x,y,z])=>[w/2+x*s,h/2-y*s];
+ const faces=[];
+ for(const b of parts.filter(b=>b.step<=step)){
+  const center=b.p.map((v,i)=>v+b.offset[i]*spread);
+  for(let a=0;a<3;a++)for(const sign of [-1,1]){
+   const n=turn([0,1,2].map(i=>i===a?sign:0));if(n[2]<=0)continue;
+   const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>turn(center.map((x,j)=>x+b.size[j]/2*(j===a?sign:(j===(a+1)%3?u:v)))));
+   const k=.68+.32*(.5*n[1]+.5*n[2]-.38*n[0]);
+   const rgb=b.color.map(x=>Math.round(x*k));
+   faces.push({corners,z:corners.reduce((z,p)=>z+p[2],0)/4,fill:'rgb('+rgb+')',hot:b.step===step});
+  }
+ }
+ // 正交視圖，以面片深度排序
+ faces.sort((a,b)=>a.z-b.z);
+ for(const f of faces){g.beginPath();f.corners.forEach((p,i)=>i?g.lineTo(...xy(p)):g.moveTo(...xy(p)));g.closePath();g.fillStyle=f.fill;g.fill();g.strokeStyle=f.hot?'#fff9cf':'#dffaff8f';g.lineWidth=f.hot?1.65:1;g.stroke()}
+}
+function update(){
+ const row=steps[step];$('source').textContent='範例手冊　'+row[3];$('action').textContent=row[0];$('info').textContent=row[1];$('ok').textContent='核對　'+row[2];
+ $('count').textContent=(step+1)+' / '+steps.length;$('prev').disabled=step===0;$('next').textContent=step===steps.length-1?'重新開始':'下一步';
+ $('explode').disabled=!step;arrange(0);
+}
+function arrange(to){
+ goal=to;$('explode').setAttribute('aria-pressed',String(!!goal));$('explode').textContent=goal?'組合':'拆解';
+ cancelAnimationFrame(run);const from=spread,t=performance.now(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function draw(at){const a=reduce||from===goal?1:clamp((at-t)/380,0,1);spread=from+(goal-from)*a*a*(3-2*a);paint();if(a<1)run=requestAnimationFrame(draw)}draw(t);
+}
+$('prev').onclick=()=>{step=Math.max(0,step-1);update()};$('next').onclick=()=>{step=(step+1)%steps.length;update()};
+$('rotate').onclick=()=>{yaw+=Math.PI/4;paint()};$('reset').onclick=()=>{yaw=-.52;pitch=.38;zoom=1;paint()};
+$('explode').onclick=()=>arrange(1-goal);$('minus').onclick=()=>{zoom=Math.max(.6,zoom-.2);paint()};$('plus').onclick=()=>{zoom=Math.min(2,zoom+.2);paint()};
+let drag;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+cv.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=clamp(drag[3]+(e.clientY-drag[1])*.012,-1.45,1.45);paint()};
+cv.onlostpointercapture=()=>drag=null;
+cv.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();yaw+=({'ArrowLeft':-.18,'ArrowRight':.18}[e.key]||0);pitch=clamp(pitch+({'ArrowUp':.16,'ArrowDown':-.16}[e.key]||0),-1.45,1.45);paint()};
+new ResizeObserver(paint).observe(cv);update();
+</script></html>

@@ -1,0 +1,3 @@
+interface:
+  display_name: "本機影音轉逐字稿"
+  short_description: "在本機把錄音或影片轉成逐字稿與時間碼字幕，保留原檔與辨識稿"

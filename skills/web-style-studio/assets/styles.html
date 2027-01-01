@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>島南散步 · 十種首頁設計</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,"PingFang TC",sans-serif;color:#142c34;background:#f9faf9}header{background:#121c29;color:#edf6ff;padding:14px 5vw;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}header strong{letter-spacing:.08em}label{display:flex;gap:10px;align-items:center}select{background:#fff;color:#152737;font:inherit;border:0;padding:10px 20px;border-radius:12px;min-height:44px;max-width:75vw}
+main{--accent:#113938;position:relative;isolation:isolate;display:grid;align-content:center;align-items:center;grid-template-columns:1fr 1fr;gap:18px 4vw;min-height:78svh;padding:6vh 7vw}
+main>*{min-width:0}figure{margin:0;grid-column:2;grid-row:1 / span 4;overflow:hidden;border-radius:50% 50% 5% 5%}svg{width:100%;height:100%;display:block}h1,p{margin:0}h1{font-size:clamp(42px,6.2vw,104px);letter-spacing:-.06em;line-height:1.13;text-wrap:balance}p{font-size:clamp(17px,1.6vw,26px);max-width:29em}small{font:700 16px/1.6 monospace;letter-spacing:.13em}a{background:var(--accent);color:var(--on,#fff);display:inline-block;width:max-content;max-width:100%;padding:14px 26px;border-radius:40px;text-decoration:none;font-weight:bold}a:hover{filter:brightness(1.25)}a:focus-visible{outline:4px solid currentColor;outline-offset:-6px}
+#route{padding:4vh 7vw 8vh}#route h2{margin-top:0}li{padding:8px}
+.s1{background:#fbf4e1;color:#432717;font-family:Georgia,"Songti TC",serif;grid-template-columns:1.35fr 1fr;--accent:#873c23}.s1 figure{grid-column:1;border-radius:0;aspect-ratio:4/3}.s1 h1{font-weight:500;font-size:clamp(46px,6.8vw,126px)}.s1 small{border-bottom:1px solid;padding-bottom:10px}.s1 a{border-radius:0}
+.s2{grid-template-columns:4fr 3fr;color:#0c0d0b;background:#f64228;--accent:#111;align-content:start}.s2 h1{font-weight:950;font-size:clamp(58px,9.5vw,170px)}.s2 figure{border-radius:0;grid-row:2/span 2;filter:grayscale(1) contrast(1.3);aspect-ratio:1}.s2 small{grid-column:1/-1;padding-bottom:14px;border-bottom:solid 2px}.s2 a{border-radius:0}
+.s3{background:#dcdfef;grid-template-columns:1.1fr 1.4fr 1fr;gap:14px;align-items:stretch;--accent:#243770}.s3>*{padding:22px;background:#fff;border-radius:28px;display:flex;align-items:center}.s3 h1{grid-row:2;grid-column:1/span 2;background:#d9f780}.s3 figure{grid-column:2/span 2;grid-row:1;padding:0;max-height:34vh}.s3 p{grid-row:2;grid-column:3}.s3 a{width:100%;justify-content:center;background:var(--accent);grid-column:1/-1}
+.s4{background:#092521;color:#fff;--accent:#ffde8e;--on:#132d33;min-height:88svh;align-content:end;grid-template-columns:1fr}.s4 figure{position:absolute;inset:0;z-index:-2;border-radius:0;grid-area:auto}.s4:after{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(20deg,#061c22ee,transparent 78%)}.s4 h1{font-size:clamp(42px,8vw,130px)}
+.s5{color:#fff;background:linear-gradient(140deg,#432977,#035161);--accent:#aaffea;--on:#102d49;grid-template-columns:1.2fr 1fr;gap:0}.s5 figure{position:absolute;inset:4% 4% 5% 28%;z-index:-2;grid-area:auto;border-radius:36px}.s5 :is(p,h1,small){padding:16px 30px;background:#1a2247c9;backdrop-filter:blur(18px);width:100%;max-width:none;grid-column:1}.s5 small{border-radius:24px 24px 0 0;padding-top:26px}.s5 p{border-radius:0 0 24px 24px;padding-bottom:28px}.s5 a{margin-top:22px;grid-column:1}
+.s6{background:#fff06e;color:#14130e;--accent:#241234;--on:#fafafa}.s6 small{transform:rotate(-3deg);padding:8px 16px;background:#fff;width:max-content;max-width:100%;border:3px solid}.s6 figure{border:5px solid;border-radius:0;transform:rotate(3deg)}.s6 h1{font-weight:1000}.s6 a{border-radius:0}.s6 a:active{transform:translateY(4px)}
+.s7{background:#e3ebcf;color:#28392a;--accent:#4a632e;font-family:"Songti TC",Georgia,serif;grid-template-columns:1fr 1fr}.s7 figure{border-radius:39% 61% 63% 37% / 65% 38% 62% 35%;grid-column:1}.s7 h1{font-weight:400;line-height:1.28}
+.s8{background-color:#10102e;background-image:linear-gradient(#7184f222 1px,transparent 1px),linear-gradient(90deg,#7184f222 1px,transparent 1px);background-size:32px 32px;color:#ccfff4;--accent:#ffc0fc;--on:#121e30;text-align:center;grid-template-columns:1fr;justify-items:center;font-family:monospace}.s8 figure{grid-area:auto;grid-row:2;width:min(600px,90%);height:24vh;filter:hue-rotate(103deg);border-radius:300px 300px 0 0}.s8 small{color:#efaafa}.s8 h1{text-shadow:0 0 20px #97fdff73}
+.s9{background:#a1dcf6;--accent:#193d76;color:#153657;align-content:center;grid-template-columns:1fr 1fr;justify-items:center;text-align:center}.s9 figure{border-radius:220px;grid-row:2/span 2;grid-column:1;width:85%}.s9 small{grid-column:1/-1}.s9 a{grid-column:1/-1}
+@media(max-width:700px){main[class]{grid-template-columns:100%;padding:36px 7vw;min-height:74svh;gap:18px}main[class]>*{grid-column:1;grid-row:auto}main[class] figure{height:30svh;max-height:280px;grid-row:3;aspect-ratio:auto;width:100%}main[class] h1{font-size:clamp(41px,10vw,66px)}main.s4 figure,main.s5 figure{grid-area:auto;height:auto;max-height:none;width:auto}main.s5{gap:0}main.s5 figure{inset:0;border-radius:0}main.s5 :is(p,h1,small){padding:14px}main.s3>*{padding:16px}main.s3 figure{padding:0}main.s8 figure{grid-row:2}header{padding:12px 6vw;gap:8px}select{padding:8px 9px;font-size:16px}small{font-size:14px}}
+</style>
+<header><strong>同一場活動，十種首頁</strong><label>風格<select id="choice">
+<option>極簡主義</option><option>雜誌編輯風</option><option>瑞士國際主義</option><option>便當盒排版</option><option>沉浸式全螢幕</option><option>玻璃擬態</option><option>新粗野主義</option><option>自然有機風</option><option>復古未來主義</option><option>扁平插畫風</option></select></label></header>
+<main class="s0">
+<small>島南散步　/　04.18</small>
+<h1>跟著海風<br>走一段路</h1>
+<figure><svg role="img" aria-label="夕陽下的海灣與燈塔" viewBox="0 0 690 600" preserveAspectRatio="xMidYMid slice">
+<path fill="#f6bc86" d="M0 0h690v600H0z"/><circle cx="388" cy="233" r="107" fill="#fff2a8"/>
+<path fill="#7a9e99" d="M0 330 80 270 150 294 315 241 424 317 568 246 690 263V450H0Z"/>
+<path fill="#398893" d="M0 309H690V600H0Z"/><path fill="#f6e3a2" d="M362 315h58l-30 8h52l-20 7h-67l17-8h-29zm-14 25h78l-40 7h-62zm-14 18h30l32 6h-72z"/>
+<path fill="#1d5056" d="M0 375 160 358 230 344 312 396 199 426 71 456 0 478z"/><path fill="#14313f" d="M0 600v-74l275-55 147-84 106-37 162-58v308z"/>
+<path fill="#fff0cf" d="M462 376 477 200H522L538 376Z"/><path fill="#db6445" d="M468 268h62v39h-62zM456 205l44-40 43 40z"/><path fill="#163740" d="M481 212h37v27h-37zM449 245h103v8H449zM490 338h17v38h-17z"/>
+<g fill="none" stroke-width="5" stroke="#213e48" stroke-linecap="round"><path d="M137 197q15-3 26 13 4-17 19-19M232 152q15-3 26 13 4-17 19-19"/></g>
+<path d="M295 601Q580 510 488 468T505 375" fill="none" stroke="#e4bb87" stroke-width="22"/></svg></figure>
+<p>從漁港到白色燈塔，和在地嚮導一起認識沿岸的生活</p>
+<a href="#route">查看散步路線　↓</a>
+</main>
+<section id="route"><h2>沿著海岸走三站</h2><ol><li>漁港集合，認識漁獲卸貨的日常</li><li>走過海堤，在潮間帶停下腳步</li><li>抵達白色燈塔，看夕陽再回程</li></ol><p>虛構活動，供比較版面使用</p></section>
+<script>
+const choice=document.getElementById('choice');
+function switchStyle(){document.querySelector('main').className='s'+choice.selectedIndex}
+choice.onchange=switchStyle;switchStyle();
+</script></html>

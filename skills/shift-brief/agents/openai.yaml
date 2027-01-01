@@ -1,0 +1,3 @@
+interface:
+  display_name: "下一班接什麼"
+  short_description: "從多則更新找出沒結案的事，讓下一班看得懂誰接、何時追、怎麼確認"

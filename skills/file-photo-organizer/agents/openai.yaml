@@ -1,0 +1,3 @@
+interface:
+  display_name: "整理檔案與照片"
+  short_description: "依檔案用途與拍攝年月分類，先列出重複檔與預覽，確認後再複製"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "操作手冊轉 3D"
+  short_description: "將有圖解的操作手冊做成可旋轉、逐步拆解、能查來源的互動網頁"
